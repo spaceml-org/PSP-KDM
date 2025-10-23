@@ -1,0 +1,23 @@
+pipeline_step: plot_multiparm,plot_univariate,store_records                # Options [separated by comma]:  isax,clustering,plotting,plot_multiparam,plot_univariate,store_records,all
+#pipeline_step: plot_multiparam               # Options [separated by comma]: isax, clustering, plotting, store_records, all
+#parameters: [ 'psp_fld_l2_mag_RTN_tot','psp_fld_l2_mag_RTN_0', 'psp_fld_l2_mag_RTN_1', 'psp_fld_l2_mag_RTN_2', 'vp_fit_RTN_0', 'np_fit', 'tp_fit']   # the three exps are for each respective mgn direction for psp
+#parameters: {'vp_moment_RTN_0': 'spc', 'np_fit': 'spc', 'wp_fit':'spc', 'psp_fld_l2_mag_RTN_0':'fields', 'psp_fld_l2_mag_RTN_1':'fields', 'psp_fld_l2_mag_RTN_2':'fields'}   # the three exps are for each respective mgn direction for psp
+#parameters: {'psp_fld_l2_mag_RTN_0':'fields', 'psp_fld_l2_mag_RTN_1':'fields', 'psp_fld_l2_mag_RTN_2':'fields'}   # the three exps are for each respective mgn direction for psp
+parameters: {'vp_moment_RTN_0': 'spc', 'np_fit': 'spc', 'wp_fit':'spc'}   # the three exps are for each respective mgn direction for psp
+
+#input_file: data/psp_sorted_derived_parameters_files.zarr/
+input_file: data/psp_heliocenter_distance.zarr/
+
+years: ['2018', '2019', '2020', '2021', '2022', '2023', '2024']
+
+
+type: univariate_distribution # joint_distribution, univariate_distribution
+
+
+model:
+  n_comp: 800
+  sigma: 0.1
+  learning_rate: 1e-3
+
+
+dataset: psp
